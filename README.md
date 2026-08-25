@@ -1,11 +1,11 @@
+[README.md](https://github.com/user-attachments/files/31398021/README.md)
 # 🎬 API REST — Emissoras & Oscars
 
 **Checkpoint 1 — Microservices and Web Engineering — 2º semestre/2026**
 
 Grupo:
-- Nome completo — RM
-- Nome completo — RM
-
+- `Henry Titotto` — `555421`
+- `Marcus Vinicius Martinho Lucas` — `554616` 
 ---
 
 ## 📚 Descrição
@@ -13,6 +13,8 @@ Grupo:
 API RESTful construída com **Spring Boot**, responsável pelo gerenciamento de **Emissoras de TV** e **Premiações do Oscar**, com operações de CRUD (Create, Read, Update, Delete) e persistência em banco de dados **MySQL**.
 
 O projeto segue arquitetura em camadas: `Controller → Service → Repository`, com DTOs de entrada/saída convertidos por `Mapper` (ModelMapper), documentação **Swagger/OpenAPI**, **profiles** de configuração (`default` e `prd`) e é empacotado e executado via **Docker**.
+
+> ℹ️ **Antes de usar:** em todos os comandos abaixo, substitua `<seu-usuario-dockerhub>` pelo seu usuário real do Docker Hub (ex: `docker pull joaosilva/cp02api02:latest`). O nome do repositório (`cp02api02`) deve ficar sempre em **minúsculo**, pois o Docker Hub não aceita letras maiúsculas em nomes de imagem/repositório.
 
 ---
 
@@ -47,7 +49,7 @@ O profile ativo é definido pela variável de ambiente `SPRING_PROFILES_ACTIVE` 
 ### 1. Baixe a imagem
 
 ```bash
-docker pull <seu-usuario-dockerhub>/CP02API02:latest
+docker pull <seu-usuario-dockerhub>/cp02api02:latest
 ```
 
 ### 2. Suba um banco MySQL (se ainda não tiver um)
@@ -80,7 +82,7 @@ docker run -d --name checkpoint-api \
   -e DB_SCHEMA=checkpoint \
   -e DB_USER=root \
   -e DB_PWD=root \
-  <seu-usuario-dockerhub>/CP02API02:latest
+  <seu-usuario-dockerhub>/cp02api02:latest
 ```
 
 **Profile prd** (produção — banco e tabelas devem já existir):
@@ -94,7 +96,7 @@ docker run -d --name checkpoint-api-prd \
   -e DB_SCHEMA=checkpoint \
   -e DB_USER=root \
   -e DB_PWD=root \
-  <seu-usuario-dockerhub>/CP02API02:latest
+  <seu-usuario-dockerhub>/cp02api02:latest
 ```
 
 > No Linux, troque `host.docker.internal` pelo IP da bridge do Docker (`172.17.0.1`) ou rode com `--network host`.
@@ -139,13 +141,13 @@ Para reconstruir e publicar a imagem a partir do código-fonte:
 
 ```bash
 # build da imagem
-docker build -t <seu-usuario-dockerhub>/CP02API02:latest .
+docker build -t <seu-usuario-dockerhub>/cp02api02:latest .
 
 # login no Docker Hub
 docker login
 
 # publicação
-docker push <seu-usuario-dockerhub>/CP02API02:latest
+docker push <seu-usuario-dockerhub>/cp02api02:latest
 ```
 
 ---
@@ -208,13 +210,6 @@ docker push <seu-usuario-dockerhub>/CP02API02:latest
   "descricao": "Maior emissora do Brasil"
 }
 ```
-
----
-
-## 🔗 Links da entrega
-
-- Repositório GitHub: `<preencher>`
-- Repositório Docker Hub: `<preencher>`
 
 ---
 
